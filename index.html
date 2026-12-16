@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>自由与热爱 · 个人博物馆</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+:root{
+  --paper:#f6f3ec;--ink:#211e19;--ink-soft:#5c564b;--ink-faint:#8d8577;
+  --accent:#b5432a;--line:#d8d1c2;
+  --serif:"Noto Serif SC","Songti SC","SimSun",serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.9;letter-spacing:.02em}
+::selection{background:var(--accent);color:#fff}
+nav{position:sticky;top:0;z-index:50;background:rgba(246,243,236,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav-inner{max-width:1060px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-family:var(--serif);font-weight:900;font-size:19px;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);display:inline-block}
+.nav-links{display:flex;gap:6px}
+.nav-links a{font-size:14px;color:var(--ink-soft);text-decoration:none;padding:6px 14px;border-radius:999px;transition:.25s}
+.nav-links a:hover{color:var(--accent)}
+.nav-links a.active{background:var(--ink);color:var(--paper)}
+@media(max-width:640px){.nav-links a{padding:6px 9px;font-size:13px}}
+header{max-width:1060px;margin:0 auto;padding:110px 24px 90px;text-align:center}
+.kicker{font-size:13px;letter-spacing:.5em;color:var(--ink-faint);text-indent:.5em;margin-bottom:34px}
+h1.theme{font-family:var(--serif);font-weight:900;font-size:clamp(52px,9vw,96px);line-height:1.25;letter-spacing:.08em}
+h1.theme em{font-style:normal;color:var(--accent)}
+.en-sub{font-family:var(--serif);font-size:15px;color:var(--ink-faint);letter-spacing:.28em;margin-top:18px}
+.motto{font-family:var(--serif);font-size:19px;color:var(--ink-soft);margin-top:52px}
+.owner{margin-top:14px;font-size:14px;color:var(--ink-faint)}
+.halls{display:flex;justify-content:center;gap:14px;margin-top:60px;flex-wrap:wrap}
+.hall-chip{border:1px solid var(--line);border-radius:999px;padding:9px 22px;font-size:14px;color:var(--ink-soft);text-decoration:none;transition:.25s;background:rgba(255,255,255,.4)}
+.hall-chip:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+.scroll-hint{margin-top:70px;font-size:12px;color:var(--ink-faint);letter-spacing:.3em;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+section{max-width:1060px;margin:0 auto;padding:90px 24px 30px}
+.hall-head{display:flex;align-items:baseline;gap:20px;border-bottom:2px solid var(--ink);padding-bottom:18px;margin-bottom:14px}
+.hall-no{font-family:var(--serif);font-size:15px;color:var(--accent);letter-spacing:.2em}
+.hall-title{font-family:var(--serif);font-weight:900;font-size:clamp(30px,5vw,42px);letter-spacing:.1em}
+.hall-en{font-size:13px;color:var(--ink-faint);letter-spacing:.22em;margin-left:auto}
+.hall-desc{font-size:15px;color:var(--ink-soft);margin:18px 0 44px;max-width:640px}
+@media(max-width:640px){.hall-en{display:none}}
+.item{border:1px solid var(--line);background:rgba(255,255,255,.5);border-radius:6px;padding:30px 34px;margin-bottom:22px;transition:.3s;opacity:0;transform:translateY(24px)}
+.item.show{opacity:1;transform:none}
+.item:hover{border-color:#bfb6a2;box-shadow:0 10px 30px rgba(60,50,30,.07)}
+.item-meta{display:flex;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.item-date{font-family:var(--serif);font-size:13px;color:var(--accent);letter-spacing:.12em}
+.tag{font-size:11px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--ink-faint)}
+.tag.demo{border-style:dashed;color:#a08b62}
+.item h3{font-family:var(--serif);font-weight:700;font-size:22px;margin-bottom:8px}
+.item .quote{font-family:var(--serif);font-size:16px;color:var(--ink-soft);border-left:3px solid var(--accent);padding-left:16px;margin:14px 0}
+details{margin-top:12px}
+summary{cursor:pointer;font-size:14px;color:var(--accent);list-style:none;display:inline-flex;align-items:center;gap:6px;user-select:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"↓";font-size:12px;transition:.25s}
+details[open] summary::after{transform:rotate(180deg)}
+.detail-body{font-size:15px;color:var(--ink-soft);padding:14px 0 4px;max-width:720px}
+.empty-slot{border:1px dashed var(--line);border-radius:6px;padding:26px 34px;color:var(--ink-faint);font-size:14px;text-align:center;margin-bottom:22px}
+.works{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;margin-bottom:22px}
+.work{border:1px solid var(--line);background:rgba(255,255,255,.5);border-radius:6px;overflow:hidden;transition:.3s;opacity:0;transform:translateY(24px)}
+.work.show{opacity:1;transform:none}
+.work:hover{box-shadow:0 12px 32px rgba(60,50,30,.09)}
+.work figure{margin:0;background:#2e3138;overflow:hidden}
+.work img{width:100%;height:210px;object-fit:cover;display:block;transition:.5s}
+.work:hover img{transform:scale(1.045)}
+.work-body{padding:22px 24px 26px}
+.work-body h3{font-family:var(--serif);font-weight:700;font-size:19px;margin:6px 0 8px}
+.work-body p{font-size:14px;color:var(--ink-soft)}
+.work-status{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--ink-faint);margin-top:14px}
+.work-status .pulse{width:7px;height:7px;border-radius:50%;background:#3f7d4e;animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.about-box{border-top:2px solid var(--ink);padding-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:50px}
+@media(max-width:720px){.about-box{grid-template-columns:1fr}}
+.about-box h2{font-family:var(--serif);font-weight:900;font-size:28px;margin-bottom:18px;letter-spacing:.1em}
+.about-box p{font-size:15px;color:var(--ink-soft);margin-bottom:14px}
+.now-line{display:flex;gap:14px;align-items:baseline;border-bottom:1px dashed var(--line);padding:12px 0}
+.now-date{font-family:var(--serif);font-size:13px;color:var(--accent);white-space:nowrap}
+footer{border-top:1px solid var(--line);margin-top:90px;padding:34px 24px 46px;text-align:center;font-size:13px;color:var(--ink-faint)}
+.load-error{max-width:640px;margin:80px auto;padding:30px;border:1px dashed var(--accent);color:var(--accent);font-size:15px;text-align:center}
+</style>
+</head>
+<body>
+<nav><div class="nav-inner">
+  <a class="brand" href="#top"><span class="dot"></span><span id="brandText">自由与热爱</span></a>
+  <div class="nav-links" id="navLinks"></div>
+</div></nav>
+<header id="top"></header>
+<main id="halls"></main>
+<section id="about"></section>
+<footer><div id="footerText"></div></footer>
+
+<script>
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];
+  });
+}
+
+function render(data){
+  var s = data.site;
+  document.title = s.theme + " · " + s.owner + "的个人博物馆";
+  document.getElementById("brandText").textContent = s.theme;
+  document.getElementById("footerText").innerHTML = "<span>" + esc(s.footer) + "</span>";
+
+  // 导航
+  var navHtml = "";
+  data.halls.forEach(function(h){
+    navHtml += '<a href="#' + esc(h.id) + '"><span>' + esc(h.title.split(" · ")[0]) + "</span></a>";
+  });
+  navHtml += '<a href="#about"><span>关于我</span></a>';
+  document.getElementById("navLinks").innerHTML = navHtml;
+
+  // 首屏
+  var themeHtml = esc(s.theme).replace(esc(s.themeAccent || ""), "<em>" + esc(s.themeAccent || "") + "</em>");
+  var chips = "";
+  data.halls.forEach(function(h, i){
+    chips += '<a class="hall-chip" href="#' + esc(h.id) + '"><span>0' + (i + 1) + " " + esc(h.title) + "</span></a>";
+  });
+  document.getElementById("top").innerHTML =
+    '<div class="kicker"><span>' + esc(s.owner) + '的个人博物馆</span></div>' +
+    '<h1 class="theme">' + themeHtml + "</h1>" +
+    '<div class="en-sub"><span>' + esc(s.en) + "</span></div>" +
+    '<p class="motto">「' + esc(s.motto) + '」</p>' +
+    '<p class="owner"><span>馆长 · ' + esc(s.owner) + "</span></p>" +
+    '<div class="halls">' + chips + "</div>" +
+    '<div class="scroll-hint"><span>向下入馆</span></div>';
+
+  // 展馆
+  var html = "";
+  data.halls.forEach(function(h){
+    html += '<section id="' + esc(h.id) + '">' +
+      '<div class="hall-head"><span class="hall-no">' + esc(h.no) + '</span>' +
+      '<span class="hall-title">' + esc(h.title) + '</span>' +
+      '<span class="hall-en">' + esc(h.en) + "</span></div>" +
+      '<p class="hall-desc">' + esc(h.desc) + "</p>";
+    (h.items || []).forEach(function(it){
+      var tags = (it.tags || []).map(function(t){ return '<span class="tag">' + esc(t) + "</span>"; }).join("");
+      if(it.demo) tags = '<span class="tag demo">示例藏品</span>' + tags;
+      html += '<div class="item"><div class="item-meta"><span class="item-date">' + esc(it.date) + "</span>" + tags + "</div>" +
+        "<h3>" + esc(it.title) + "</h3>" +
+        '<p class="quote">「' + esc(it.quote) + '」</p>' +
+        "<details><summary><span>展开感悟</span></summary>" +
+        '<div class="detail-body"><span>' + esc(it.body) + "</span></div></details></div>";
+    });
+    if(h.works){
+      html += '<div class="works">';
+      h.works.forEach(function(w){
+        html += '<div class="work"><figure><img src="' + esc(w.img) + '" alt="' + esc(w.title) + '"></figure>' +
+          '<div class="work-body"><span class="tag">' + esc(w.tag) + "</span>" +
+          "<h3>" + esc(w.title) + "</h3><p><span>" + esc(w.desc) + "</span></p>" +
+          '<div class="work-status"><span class="pulse"></span><span>' + esc(w.status) + "</span></div></div></div>";
+      });
+      html += "</div>";
+    }
+    if(h.empty) html += '<div class="empty-slot"><span>' + esc(h.empty) + "</span></div>";
+    html += "</section>";
+  });
+  document.getElementById("halls").innerHTML = html;
+
+  // 关于
+  var a = data.about;
+  var bio = a.bio.map(function(p){ return "<p><span>" + esc(p) + "</span></p>"; }).join("");
+  var now = a.now.map(function(n){
+    return '<div class="now-line"><span class="now-date">' + esc(n.date) + "</span><span>" + esc(n.text) + "</span></div>";
+  }).join("");
+  document.getElementById("about").innerHTML =
+    '<div class="about-box"><div><h2>馆长小传</h2>' + bio + "</div>" +
+    "<div><h2>近况</h2>" + now + "</div></div>";
+
+  // 动效
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("show"); io.unobserve(e.target); } });
+  }, {threshold:0.12});
+  document.querySelectorAll(".item,.work").forEach(function(el){ io.observe(el); });
+
+  var links = {};
+  document.querySelectorAll(".nav-links a").forEach(function(x){ links[x.getAttribute("href").slice(1)] = x; });
+  var spy = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){
+        Object.keys(links).forEach(function(k){ links[k].classList.remove("active"); });
+        var el = links[e.target.id];
+        if(el) el.classList.add("active");
+      }
+    });
+  }, {rootMargin:"-40% 0px -55% 0px"});
+  Object.keys(links).forEach(function(id){
+    var el = document.getElementById(id);
+    if(el) spy.observe(el);
+  });
+}
+
+fetch("content.json?v=" + Date.now())
+  .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+  .then(render)
+  .catch(function(){
+    document.getElementById("halls").innerHTML =
+      '<div class="load-error"><span>内容加载失败。若您是直接双击打开本文件（file:// 协议），浏览器禁止读取本地 JSON——请在本目录运行 python -m http.server 8000 后访问 http://localhost:8000 预览；部署到 GitHub Pages 后不存在此问题。</span></div>';
+  });
+</script>
+</body>
+</html>
