@@ -1,75 +1,16 @@
-# 自由与热爱 · 个人博物馆（GitHub Pages 版）
+# 归墟之岸 · 离别即相逢
 
-数据驱动的个人网站：**改内容只动 `content.json`，永远不用碰 `index.html`。**
+[进入艺术馆](https://booty1b.github.io/museum/) · [使用说明](使用说明.md) · [网站分支](https://github.com/Booty1b/museum/tree/gh-pages)
 
-## 目录结构
+从河面出发，乘海上铁道前往群岛。序章、静谧放映室与爱乐之城都可以离线体验。
 
-```
-museum-site/
-├── index.html      # 网页骨架 + 渲染逻辑（不用改）
-├── content.json    # 全部网站内容（只改这个）
-├── assets/         # 图片（新增展品图片放这里）
-└── README.md       # 本说明
-```
+## 在本地打开
 
-## 日常更新流程（三步）
+下载或克隆 main，解压后用桌面浏览器打开「归墟之岸.html」。双击「预览公开版.cmd」可重新生成独立网页。打包需要 Node.js 18 或以上，发布另需 Git，无需安装 npm 依赖。
 
-1. 用任意编辑器（VS Code / 记事本）打开 `content.json`；
-2. 照抄一个现有条目块，改字段，保存；
-3. 推送：
+## 维护和恢复
 
-```powershell
-git add .
-git commit -m "新增藏品"
-git push
-```
-
-约 1 分钟后刷新网站即生效。
-
-## content.json 字段说明
-
-- `site`：主题词、motto、署名、页脚。`themeAccent` 是主题词中标红的那个字。
-- `halls[]`：三个展馆。羽毛球/电影馆用 `items`，AI 馆用 `works`。
-  - `items` 条目：`date` 日期、`title` 标题、`tags` 标签数组、`demo` 填 `true` 会显示"示例藏品"虚线标签（正式藏品填 `false`）、`quote` 一句话引文、`body` 展开后的感悟正文。
-  - `works` 条目：`img` 图片相对路径（如 `assets/xxx.png`）、`tag` 分类、`title`、`desc`、`status` 状态文字。
-  - `empty`：馆尾"虚位以待"占位文案，删掉该字段即不显示。
-- `about`：`bio` 小传段落数组、`now` 近况（带日期）。
-
-注意事项：
-
-- JSON 语法严格：字符串用双引号，逗号不能多也不能少，中文引号“”写在字符串内部没问题；
-- 改完可先把 JSON 粘到 https://www.jsonlint.com 校验，或直接本地预览；
-- 新增图片：文件放进 `assets/`，`img` 字段写 `assets/文件名.png`（相对路径，不要写绝对路径）；
-- 想加第四个展馆：复制一个 `halls` 块，改 `id`（英文，用于锚点）、`no`、`title` 即可，导航和首页入口会自动生成。
-
-## 本地预览
-
-`file://` 双击打开无法读取 JSON（浏览器安全限制），需起一个本地服务器：
-
-```powershell
-cd museum-site
-python -m http.server 8000
-# 浏览器访问 http://localhost:8000
-```
-
-## 首次部署到 GitHub Pages
-
-1. 在 github.com 新建仓库（如 `museum`，Public，不要初始化 README）；
-2. 本目录执行：
-
-```powershell
-git init
-git add .
-git commit -m "开馆"
-git branch -M main
-git remote add origin https://github.com/<你的用户名>/museum.git
-git push -u origin main
-```
-
-3. 仓库页面 → Settings → Pages → Source 选 `Deploy from a branch` → Branch 选 `main` / `(root)` → Save；
-4. 一两分钟后访问 `https://<你的用户名>.github.io/museum/`。
-
-## 备选托管（国内访问更稳）
-
-同一仓库可一键导入 Vercel（vercel.com → New Project → 选该仓库 → 框架选 Other → Deploy），
-得到 `xxx.vercel.app` 域名，推送后自动更新，无需任何额外配置。
+- main 保存可编辑的项目源码、内嵌素材、构建工具和说明。序章在 opening.html，放映室在 cinema-room/index.html。
+- gh-pages 的 index.html 是自动生成的独立网站。不要直接编辑这个文件。
+- 要恢复历史版本，请从 main 的对应提交下载源码并重新构建。个人歌曲、手记和自添片单保存在浏览器中，需另外备份。
+- 「一键推送到GitHub.cmd」供馆主使用。首次贡献或添加源文件请先阅读[发布说明](使用说明.md)和[源码清单](tools/backup.json)。

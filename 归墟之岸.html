@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>归墟之岸 · 旷野有家</title>
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden;background:#071825;color:#fff9e7;font:16px "Songti SC","STSong",SimSun,serif}
+button,textarea,input{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:8px;letter-spacing:.15em;text-shadow:0 1px 6px #001925}button:hover{color:#ffdd9b}
+:focus-visible{outline:1px solid #ffdd9b;outline-offset:3px}
+[hidden]{display:none!important}
+#ocean,#veil,#salt,#desk,#lobby{position:fixed;inset:0;width:100%;height:100%;border:none}
+#ocean{display:block;cursor:grab;touch-action:none;outline:none}
+#ocean:active{cursor:grabbing}#ocean.hit{cursor:pointer}
+#salt,#veil,#desk{pointer-events:none}
+#veil{background:linear-gradient(180deg,rgba(1,16,32,.28),transparent 15%,transparent 80%,rgba(4,15,23,.51));opacity:1;pointer-events:none}
+#desk,#caption{z-index:1}
+
+#desk{transition:opacity .3s;user-select:none;text-shadow:0 2px 8px #10334c90}
+#desk>*{pointer-events:auto}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linejoin:round;stroke-linecap:round;vertical-align:middle}
+header,#tools,#local,#railHUD,#hint{display:flex;align-items:center}
+header{position:absolute;left:3.1vw;top:4.5vh;gap:14px}
+#emblem{padding:0;color:#fff4d3;filter:drop-shadow(0 2px 5px #122e4052)}
+#emblem svg{width:56px;height:56px;stroke-width:1.6}
+h1{font-weight:normal;font-size:clamp(24px,2.1vw,36px);letter-spacing:.19em;margin:0;line-height:1.25}
+#sub{display:block;font:10px/1.8 Georgia,serif;letter-spacing:.28em;color:#fff5d8}
+#tools{position:absolute;right:3vw;top:4.6vh;gap:10px}
+#tools button,#home,#local button,#skip,#leave,.room-button{border-radius:32px;border:1px solid #fffeea78;background:#102c3d85;backdrop-filter:blur(11px);box-shadow:0 2px 9px #00314017;transition:background .2s}
+#tools button,#home{width:41px;height:41px;padding:0}
+#tools button:hover,#home:hover,#local button:hover,#skip:hover,#leave:hover,.room-button:hover{background:#10384bd9}
+#desk #rose{position:absolute;inset:0;pointer-events:none}
+#rose button{position:absolute;transform:translate(-50%,-100%);padding:0 14px;height:33px;white-space:nowrap;letter-spacing:.13em;font:15px "Songti SC",SimSun,serif;color:#fff8e3;pointer-events:auto;border:1px solid #fcf4d0ad;border-radius:20px;background:#113548c9;box-shadow:0 2px 7px #14374830;transition:color .17s,background .17s}
+#rose button:after,#rose button:before{content:'';position:absolute;left:50%;width:1px;top:100%;height:15px;background:#fff6cf}
+#rose button:after{height:5px;width:5px;top:calc(100% + 14px);transform:translateX(-2px) rotate(45deg);box-shadow:0 0 4px #54472966}
+#rose b{font:italic 13px Georgia,serif;letter-spacing:.03em;color:#ffd682;padding-right:9px}
+#rose button:is(.near,:focus-visible,:hover){background:#fff3cf;color:#132d3a;text-shadow:none;border-color:#fff7dc}
+#rose button:is(.near,:focus-visible,:hover) b{color:#ac5d26}
+#rose button.stored{border-style:dashed;opacity:.78}
+#local,#hint,#railHUD{position:absolute;bottom:4.6vh;left:50%;transform:translateX(-50%);gap:16px;white-space:nowrap}
+#local button,#leave,.room-button{padding:12px 24px;font-size:16px;background:#102c3dbd}
+#local svg,#hint svg{margin-right:8px}
+#hint,#railHUD{background:linear-gradient(105deg,#0d2b3ccb,#132f41db);border:1px solid #ffeec457;border-radius:36px;padding:13px 24px;font:14px "Microsoft YaHei",sans-serif;letter-spacing:.09em;box-shadow:0 6px 26px #0b344344;backdrop-filter:blur(12px)}
+#hint{pointer-events:none;gap:22px}
+#hint span+span{border-left:1px solid #ffffff47;padding-left:22px}
+#hint svg,#railHUD>svg{color:#ffdb8b}
+#railHUD{position:fixed;z-index:3;padding:10px 12px 10px 23px}
+#railHUD .line{width:clamp(38px,9vw,150px);height:2px;background:#fffaed42}
+#progress{position:relative;display:block;background:#ffdb8b;height:2px;width:0}
+#progress:after{content:'';position:absolute;right:0;top:-2px;width:6px;height:6px;border-radius:3px;background:#ffdb8b;box-shadow:0 0 8px #ffbe58}
+#skip{font-size:13px;padding:7px 13px}
+#veil{background:linear-gradient(180deg,#03253136,transparent 19%,transparent 76%,#08233352)}
+#journal{border:0;border-left:1px solid #c5c8ba3a;margin:0 0 0 auto;max-height:none;height:100%;width:min(520px,45vw);padding:6vh 3vw;color:#e7e7d9;background:linear-gradient(135deg,#152c33ed,#0b191ef7);backdrop-filter:blur(19px)}
+#journal::backdrop{background:#00132152}
+#journal h2{font-weight:normal;font-size:25px;letter-spacing:.23em;margin:1vh 0}#journal p{line-height:2;white-space:pre-wrap;overflow-wrap:anywhere;letter-spacing:.06em}
+#journal small,time,#status{font-size:13px;color:#a3b4b6;line-height:1.9;letter-spacing:.08em}#close{float:right;font-size:25px}
+textarea{line-height:1.9;background:#0001;border:1px solid #ebefe53d;border-radius:0;width:100%;margin:20px 0 8px;padding:13px;resize:vertical}
+#journal button{font-size:14px}#save{float:right;border-bottom:1px solid #b2a988}
+article{margin-top:26px;padding-top:18px;border-top:1px solid #ffffff20}article p{margin:6px 0}
+#lobby{z-index:5;background:#030508}#lobby iframe{border:0;width:100%;height:100%}#leave{position:absolute;top:4%;left:3%;opacity:.4;font-size:14px}#leave:hover{opacity:1}
+.away #desk,.quiet #desk,.away #caption{opacity:0!important;visibility:hidden}.away #desk *,.quiet #desk *{pointer-events:none}
+#preface{color:#eee4d0;padding:clamp(28px,4.2vw,80px);max-width:38em;width:68vw;background:#081b24bf;border:0;box-shadow:0 0 80px #03121e40;backdrop-filter:blur(22px)}
+#preface::backdrop{background:#00132459}
+#preface h2{text-align:center;font-weight:400;letter-spacing:.46em;margin:0 0 1.6em .46em}
+#preface p{line-height:2.05;letter-spacing:.086em;margin:.95em 0;text-align:justify;font-size:clamp(14px,1vw,18px)}
+#preface .endmark{text-align:center;color:#fbd995;font-size:22px;margin-top:1.36em}
+#fold{position:absolute;right:16px;top:12px;font-size:24px;font-weight:200}
+#fail{margin:15vh 8vw;position:relative}
+
+#journal{width:min(490px,100vw);padding:5vh max(24px,3vw)}
+#preface{width:min(590px,93vw);max-height:89vh;overflow:auto}
+#preface .keys{font:13px/2 "Microsoft YaHei",sans-serif;color:#dfdbc9;border-top:1px solid #ffeaca44;padding-top:15px}
+#lobby{display:grid;place-items:center;background:radial-gradient(ellipse at 50% 106%,#17364a,#05111c 68%)}
+#leave{opacity:1;z-index:1}
+#studio{text-align:center;max-width:90vw;line-height:2}
+#studio h2{font-weight:normal;letter-spacing:.34em}
+#studio p{color:#bfd1d3;font-size:14px}
+#studio a{color:#ffdd97;text-decoration:none;display:block;margin-top:24px;font-size:14px}
+#studio svg{width:64px;height:64px;stroke-width:.76;color:#ffda8a}
+#movie{width:100vw;height:100vh;background:black}
+#fail{color:white;position:fixed;z-index:5;max-width:80vw;padding:16px;background:#132f41}
+#desk #hint{pointer-events:none}
+@media(max-width:760px),(max-height:520px){
+ header{left:16px;top:18px;gap:9px}
+ #tools{top:17px;right:14px;gap:6px}#tools button,#home{width:34px;height:34px}
+ #tools svg,#home svg{width:18px;height:18px}
+ h1{font-size:19px}#sub{font-size:8px;letter-spacing:.13em}#emblem svg{width:36px;height:36px}
+ #hint,#railHUD{font-size:12px;gap:10px;padding:9px 12px}
+ #hint span+span{padding-left:10px}
+ #hint svg{width:16px}
+ #rose button{font-size:13px;padding:0 9px;height:29px}
+ #rose b{display:none}#local button{font-size:14px;padding:10px 16px}
+}
+@media(max-aspect-ratio:1/1){
+ #desk #rose{inset:auto 4vw 5vh;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+ #rose button{position:relative;transform:none;top:auto!important;left:auto!important;padding:0 12px;height:36px}
+ #rose button:before,#rose button:after,#hint,#sub,#fullscreen{display:none}
+ #tools{top:18px}
+ #railHUD{letter-spacing:0;gap:8px}
+ #railHUD>svg{display:none}
+}
+
+#desk #rose{inset:auto auto 4.5vh 50%;display:flex;transform:translateX(-50%);width:max-content;align-items:center;padding:5px 8px;gap:0;background:#09253691;backdrop-filter:blur(12px);border-radius:8px;border:1px solid #ffffff40}
+#rose button{position:relative;border:0;border-right:1px solid #ffffff38;transform:none;border-radius:0;background:none;box-shadow:none;height:28px;padding:0 20px;letter-spacing:.18em}
+#rose button:last-child{border-right:0}
+#rose button:after,#rose button:before,#hint{display:none}
+#rose button:is(.near,:hover,:focus-visible){background:#ffffff15;color:#f6dfac}
+#rose button:is(.near,:hover,:focus-visible) b{color:#ffdc96}
+#tools button{border:0;background:none;border-radius:4px;backdrop-filter:none;box-shadow:none}
+#tools{gap:0;padding:0 4px;border-radius:6px;background:#10334773;backdrop-filter:blur(8px)}
+#emblem svg{width:42px;height:42px}
+h1{font-size:23px}
+#sub{font-size:9px}
+@media(max-width:730px){#desk #rose{width:93vw;gap:0}#rose button{font-size:12px;letter-spacing:.03em;padding:0 6px;flex:1}#tools{right:10px}}
+
+#tools #point,#tools #grade{width:auto;padding:0 11px;font-size:14px;letter-spacing:.085em}
+#tools #point{border-right:1px solid #ffffff35}
+#pointName{margin-left:8px}
+#fly.on{color:#ffd995}
+#desk #flyHelp{position:absolute;right:3vw;top:calc(4.6vh + 46px);font:13px/2 "Microsoft YaHei",sans-serif;pointer-events:none}
+#railHUD{gap:12px;border-radius:9px;background:#102c3db5}
+#railHUD button{font-size:14px;letter-spacing:.066em}
+#angle{border-left:1px solid #ffffff69;padding-left:16px}
+#rose button:focus-visible{outline-offset:0}
+@media(max-width:760px){
+ #tools #point,#tools #grade{padding:0 6px;font-size:12px}
+ #pointName,#sub,#railHUD .line{display:none}
+ #railHUD{gap:3px;padding:7px}
+ #railHUD button{padding:6px;font-size:12px}
+ #railHUD #depart:after{content:' → '}
+ #tools{gap:0}
+ h1{font-size:18px}
+ #emblem svg{width:32px;height:32px}
+}
+@media(max-width:560px){#emblem,#tools #grade,#fullscreen{display:none}#rose button{padding:0 3px}#desk #rose{width:97vw;padding:5px 2px}}
+
+.quiet #railHUD{opacity:0;pointer-events:none}
+#desk #rose.mapped{inset:0;width:auto;transform:none;display:block;backdrop-filter:none;background:none;border:0}
+#rose.mapped button{position:absolute;transform:translate(-50%,-100%);background:#153543d6;border:1px solid #fffc;padding:3px 12px;border-radius:5px;height:32px}
+#rose.mapped button:is(:hover,.near,:focus-visible){background:#295a6e}
+#rose.mapped button:after,#rose.mapped button:before{display:block}
+#rose button.stored{color:#c0c3c4}
+#rose button.stored b{color:#a8b0b4}
+</style>
+<link rel="stylesheet" href="atlas.css">
+<link rel="stylesheet" href="journey.css">
+<link rel="stylesheet" href="listening.css">
+</head>
+<body class="opening">
+<div id="entrance"><iframe id="river" title="潮声无言" allow="autoplay *; fullscreen *"></iframe>
+<button id="emergency" hidden>跳过序章，前往海岸</button></div>
+<div id="coast" inert>
+<canvas id="ocean" tabindex="0" aria-label="归墟之岸。拖动环视，方向键选岛，回车乘车，空格读题记，退出键回到主岛"></canvas>
+<canvas id="salt" aria-hidden="true"></canvas><div id="veil"></div>
+<svg style="display:none" aria-hidden="true"><symbol id="train" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="16" rx="4"/><path d="M5 11h14M12 6v5M5 6h14M8 18l-4 4m12-4 4 4M6 20h12M9 14.5h.2m5.6 0h.2"/></symbol></svg>
+<div id="desk">
+<header>
+<button id="home" hidden title="乘车回到归墟之岸 · Esc" aria-label="乘车回到归墟之岸"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+<button id="emblem" aria-label="阅读题记" title="阅读题记 · 空格"><svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="26"/><path d="M8 37q5-3 10 0t10 0 10 0 10 0M12 42q4-2 8 0t8 0 8 0 8 0M19 34l3-13h9l3 13M21 21h11M23 20v-6h7v6M21 14l5.5-5 5.5 5M26.5 9V6M12 22l7-4m15 0 9 4M10 18h8m17 0h10M26 25v2m1 3v2"/></svg></button>
+<div><h1 id="title">归墟之岸</h1><span id="sub">GUIXU COAST</span></div></header>
+<div id="tools">
+<button id="point" title="选择观景位置 · V 切换" aria-label="选择观景位置" aria-haspopup="menu" aria-expanded="false" aria-controls="views"><svg viewBox="0 0 24 24"><path d="M3 7h5l2-3h4l2 3h5v13H3z"/><circle cx="12" cy="13" r="4"/></svg><span id="pointName">海上长桥</span><svg class="arrow" viewBox="0 0 14 14"><path d="M3 5l4 4 4-4"/></svg></button>
+<button id="fly" title="自由飞行 · G" aria-label="自由飞行"><svg viewBox="0 0 24 24"><path d="M21 3 14 21 11 13 3 10z M11 13 21 3"/></svg></button>
+<button id="grade" title="切换画质">高清</button>
+<button id="cycle" title="流转光阴 · T" aria-label="切换昼夜"><svg viewBox="0 0 24 24"><path d="M2 15h20M5 18h14M9 21h6M6 15a6 6 0 0 1 12 0M12 2v3M3 6l2 2M21 6l-2 2"/></svg></button>
+<button id="sound" title="海浪、雨声与列车声 · M" aria-label="海浪、雨声与列车声" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4"/><path id="mute" d="M2 22L22 2" stroke-width="2"/></svg></button>
+
+<button id="fullscreen" title="全屏 · F" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></svg></button>
+<button id="hideUI" title="隐藏界面 · H" aria-label="隐藏界面"><svg viewBox="0 0 24 24"><path d="M2 12c5-9 15-9 20 0-5 9-15 9-20 0Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+<button id="guide" title="题记与操作说明" aria-label="题记与操作说明"><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg></button></div>
+<div id="views" role="menu" aria-label="观景位置" hidden></div>
+<div id="flyHelp" hidden>WASD 移动　Q / E 升降　Shift 加速　G 返回</div>
+<nav id="rose" aria-label="选择海上列车的目的地"></nav>
+<div id="hint"><span><svg viewBox="0 0 24 24"><use href="#train"/></svg>点击岛屿乘车</span><span>拖动环视</span><span>滚轮缩放</span></div>
+<div id="local" hidden><button id="theater">▷ 进入放映室</button><button id="listen" hidden><svg viewBox="0 0 24 24"><path d="M9 17V5l12-3v13M9 9l12-3"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="15" rx="3" ry="2.5"/></svg>入城听歌</button><button id="write"><svg viewBox="0 0 24 24"><path d="M14 4H4v16h16V10M17 3l4 4-10 10H7v-4z"/></svg>岛上手记</button></div>
+</div>
+<button id="restoreUI" title="恢复界面 · H" aria-label="恢复界面" hidden><svg viewBox="0 0 24 24"><path d="M2 12c5-9 15-9 20 0-5 9-15 9-20 0Z M3 3l18 18"/><circle cx="12" cy="12" r="3"/></svg></button>
+<div id="railHUD" hidden><svg viewBox="0 0 24 24"><use href="#train"/></svg><span id="depart"></span><span class="line"><i id="progress"></i></span><span id="arrive"></span><button id="angle" aria-haspopup="menu" aria-expanded="false" aria-controls="railViews">跟车 ﹀</button><div id="railViews" hidden role="menu" aria-label="行车机位"></div><button id="pause">暂停</button><button id="speed">1×</button><button id="skip">跳过</button></div>
+<dialog id="journal"><button id="close">合上 ×</button><h2 id="heading"></h2>
+<small>手记只保存在当前浏览器</small><p id="intro"></p>
+<form id="form"><textarea id="note" rows="5" placeholder="记下此刻的思绪……" maxlength="12000" required></textarea>
+<button type="submit" id="save">留下手记</button><button type="button" id="archive"></button></form>
+<p id="status" role="status"></p><section id="entries"></section></dialog>
+
+<div id="lobby" hidden></div>
+<dialog id="preface" aria-labelledby="preface-title">
+<button id="fold" aria-label="合上题记">×</button>
+<h2 id="preface-title">归墟之岸</h2>
+<p>这片大洋没有边界。读过的书、看过的电影、反复听过的歌，都在海上慢慢长成了岛。</p>
+<p>只有归墟之岸始终停在原地。沿着临海的月台走，五条铁轨从岸边伸出去，消失在波光里。</p>
+<p>挑一座岛，搭乘海上列车去看看。你可以在岛上留一则手记。返程时，那一页纸上的微光会跟着列车，回到岸上的灯里。</p>
+<p class="keys">点击下方岛名乘车，拖动环视，滚轮缩放。方向键选岛，回车出发。途中空格暂停，回车跳过，登岛后按 Esc 回程。<br>相机按钮选择机位，主站可重看序章，也可选择阴天的「末日班车」与雨夜的「末班车后」。爱乐之城可入城听歌、切换晴雨，在歌单中添加本地歌曲。<br>V 切换视角　G 自由飞行　N 收放海图　P 保存画面<br>T 切换光阴　M 环境声　F 全屏　H 隐藏界面</p>
+</dialog>
+</div>
+<p id="fail" hidden>这片海需要 WebGL 2。请在桌面浏览器中启用硬件加速。</p>
+<script src="islands.js"></script><script src="stations.js"></script><script src="west.js"></script><script src="east.js"></script><script src="cinema.js"></script><script src="train.js"></script><script src="cape.js"></script><script src="signage.js"></script><script src="sky.js"></script><script src="rail.js"></script><script src="music-city.js"></script><script src="performers.js"></script><script src="score.js"></script><script src="listening.js"></script><script src="sea.js"></script><script src="atlas.js"></script><script src="journey.js"></script><script src="shore.js"></script>
+</body></html>

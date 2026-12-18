@@ -1,0 +1,13 @@
+/公开网页/
+.env*
+*.pem
+*.key
+*.log
+*.tmp
+*.bak
+node_modules/
+private/
+backups/
+exports/
+*.local.*
+/.guixu-*
